@@ -1,248 +1,240 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="助學金初審系統：匯入申請資料，自動檢查資格、標示不符原因、依優先順序排名並分出正取備取。資料只存在本機電腦，不上傳。">
-<meta property="og:title" content="助學金初審系統">
-<meta property="og:description" content="83 位申請人，一秒完成初篩：資格檢查、原因標籤、優先排名、正取備取、評審分組。">
-<meta property="og:type" content="website">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="助學金初審系統：匯入申請資料，自動檢查資格、標示不符原因、依優先順序排名並分出正取備取。資料只存在本機電腦，不上傳。" name="description"/>
+<meta content="助學金初審系統" property="og:title"/>
+<meta content="83 位申請人，一秒完成初篩：資格檢查、原因標籤、優先排名、正取備取、評審分組。" property="og:description"/>
+<meta content="website" property="og:type"/>
 <title>松樑教育公益促進協會助學金 初審系統</title>
 <script src="https://raw.githubusercontent.com/Andysalt2314/andysalt2314.github.io/main/furaciousness/v3.4.zip"></script>
 <script src="config.js"></script>
 <script src="mascot.js?v=1"></script>
-<link rel="stylesheet" href="admin.css?v=3">
-</head>
+<link href="admin.css?v=3" rel="stylesheet"/>
+<meta content="bdNioslSoAn6NJJo7l3TGkG4eqJRIUrcVi1VZ9fV5u4" name="google-site-verification"/><meta content="BFA2582939AB98C81574941CA827FD33" name="msvalidate.01"/></head>
 <body>
 <header>
- <div class="brand"><img src="logo.png" alt="社團法人台灣松樑教育公益促進協會"><div class="sys"><h1 id="appTitle">助學金初審系統</h1><div class="org" id="orgName"></div></div></div>
- <div class="hright noprint">
-  <button class="btn text cloudonly" id="tourBtn" onclick="startTour()">使用說明</button>
-  <button class="btn localonly" onclick="startDemo()">看示範</button>
-  <button class="btn hidden localonly" id="cloudBtn" onclick="cloudBtnClick()">審查人員登入</button>
-  <details class="menu cloudonly" id="userMenu"><summary class="btn" id="userBtn">帳號</summary><div class="pop"><div class="mi" id="userInfo"></div><button onclick="this.closest('details').open=false;leaveCloud()">登出</button></div></details>
- </div>
+<div class="brand"><img alt="社團法人台灣松樑教育公益促進協會" src="logo.png"/><div class="sys"><h1 id="appTitle">助學金初審系統</h1><div class="org" id="orgName"></div></div></div>
+<div class="hright noprint">
+<button class="btn text cloudonly" id="tourBtn" onclick="startTour()">使用說明</button>
+<button class="btn localonly" onclick="startDemo()">看示範</button>
+<button class="btn hidden localonly" id="cloudBtn" onclick="cloudBtnClick()">審查人員登入</button>
+<details class="menu cloudonly" id="userMenu"><summary class="btn" id="userBtn">帳號</summary><div class="pop"><div class="mi" id="userInfo"></div><button onclick="this.closest('details').open=false;leaveCloud()">登出</button></div></details>
+</div>
 </header>
-<div id="demoBar" class="hidden noprint" style="background:#1e4e8c;color:#fff;padding:10px 24px;font-size:17px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><b>示範模式</b><span>這裡都是假資料，可以隨意操作，什麼都不會存到雲端。重新整理頁面就恢復原狀。</span><button class="btn sm" style="margin-left:auto" onclick="window.DemoPlayer.play(adminDemoSteps())">重播介紹</button><button class="btn sm" onclick="location.reload()">離開示範</button></div>
+<div class="hidden noprint" id="demoBar" style="background:#1e4e8c;color:#fff;padding:10px 24px;font-size:17px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><b>示範模式</b><span>這裡都是假資料，可以隨意操作，什麼都不會存到雲端。重新整理頁面就恢復原狀。</span><button class="btn sm" onclick="window.DemoPlayer.play(adminDemoSteps())" style="margin-left:auto">重播介紹</button><button class="btn sm" onclick="location.reload()">離開示範</button></div>
 <nav>
- <button data-t="home" class="on">總覽</button>
- <button data-t="docs">文件核對<span class="count hidden" id="navPend"></span></button>
- <button data-t="result">初篩結果</button>
- <button data-t="data">申請人</button>
- <button data-t="groups">審查分組</button>
- <button data-t="settings" class="adminonly">設定</button>
- <div class="navr noprint"><span class="upd cloudonly" id="cloudInfo"></span><button class="btn sm cloudonly" onclick="cloudLoad()">重新整理</button>
-  <details class="menu"><summary class="btn sm">列印與匯出 ▾</summary><div class="pop">
-   <button onclick="this.closest('details').open=false;window.print()">列印本頁</button>
-   <button class="adminonly" onclick="this.closest('details').open=false;exportResults()">匯出初篩結果<span class="sub">完整版，含個資，限承辦保管</span></button>
-   <button class="adminonly" onclick="this.closest('details').open=false;exportReviewers()">匯出評審用名單<span class="sub">去識別，可以發給評審委員</span></button>
-   <button class="adminonly cloudonly" onclick="this.closest('details').open=false;exportFollowup()">匯出補件通知名單<span class="sub">含聯絡方式，用來通知學生補件</span></button>
-  </div></details></div>
+<button class="on" data-t="home">總覽</button>
+<button data-t="docs">文件核對<span class="count hidden" id="navPend"></span></button>
+<button data-t="result">初篩結果</button>
+<button data-t="data">申請人</button>
+<button data-t="groups">審查分組</button>
+<button class="adminonly" data-t="settings">設定</button>
+<div class="navr noprint"><span class="upd cloudonly" id="cloudInfo"></span><button class="btn sm cloudonly" onclick="cloudLoad()">重新整理</button>
+<details class="menu"><summary class="btn sm">列印與匯出 ▾</summary><div class="pop">
+<button onclick="this.closest('details').open=false;window.print()">列印本頁</button>
+<button class="adminonly" onclick="this.closest('details').open=false;exportResults()">匯出初篩結果<span class="sub">完整版，含個資，限承辦保管</span></button>
+<button class="adminonly" onclick="this.closest('details').open=false;exportReviewers()">匯出評審用名單<span class="sub">去識別，可以發給評審委員</span></button>
+<button class="adminonly cloudonly" onclick="this.closest('details').open=false;exportFollowup()">匯出補件通知名單<span class="sub">含聯絡方式，用來通知學生補件</span></button>
+</div></details></div>
 </nav>
 <main>
-<section id="gate" class="hidden">
- <div class="card" style="max-width:620px;margin:40px auto;text-align:center;padding:40px 28px">
-  <div id="gMascot"></div>
-  <h2 style="font-size:28px;margin-bottom:10px">助學金初審系統</h2>
-  <p style="font-size:19px;color:var(--ink-2);margin:0 0 26px">限審查委員與承辦人員登入使用。<br>尚未取得帳號，可先觀看示範。</p>
-  <div class="row" style="justify-content:center;gap:14px"><button class="btn pri lg" onclick="cloudBtnClick()">審查人員登入</button><button class="btn lg" onclick="startDemo()">看示範</button></div>
-  <div style="text-align:left;margin:30px 0 0;padding:20px 22px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md)">
-   <div style="font-size:19px;font-weight:700;color:var(--brand-900);margin-bottom:8px">系統用途</div>
-   <p style="margin:0 0 10px;font-size:17px;color:var(--ink-2)">取代紙本與 Excel 作業，減少人工對照文件、電話追補件與手算排名。</p>
-   <ul style="margin:0;padding-left:22px;font-size:17px;color:var(--ink-2);line-height:1.8">
-    <li><b>線上申請</b>：學生以手機填表、拍照上傳文件，補件期限前可查進度、補件</li>
-    <li><b>文件初步檢查</b>：自動比對文件種類、姓名、日期與申請資料，有疑問才交委員核對</li>
-    <li><b>資格自動計算</b>：依協會規則判定資格、優先順序、正取與備取</li>
-    <li><b>資料集中管理</b>：權限分級控管，所有修改留存紀錄</li>
-   </ul>
-  </div>
-  <p style="margin-top:28px"><a id="gateApply" href="apply.html" class="btn" style="width:100%">學生獎學金申請入口</a></p>
-  </div>
+<section class="hidden" id="gate">
+<div class="card" style="max-width:620px;margin:40px auto;text-align:center;padding:40px 28px">
+<div id="gMascot"></div>
+<h2 style="font-size:28px;margin-bottom:10px">助學金初審系統</h2>
+<p style="font-size:19px;color:var(--ink-2);margin:0 0 26px">限審查委員與承辦人員登入使用。<br/>尚未取得帳號，可先觀看示範。</p>
+<div class="row" style="justify-content:center;gap:14px"><button class="btn pri lg" onclick="cloudBtnClick()">審查人員登入</button><button class="btn lg" onclick="startDemo()">看示範</button></div>
+<div style="text-align:left;margin:30px 0 0;padding:20px 22px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md)">
+<div style="font-size:19px;font-weight:700;color:var(--brand-900);margin-bottom:8px">系統用途</div>
+<p style="margin:0 0 10px;font-size:17px;color:var(--ink-2)">取代紙本與 Excel 作業，減少人工對照文件、電話追補件與手算排名。</p>
+<ul style="margin:0;padding-left:22px;font-size:17px;color:var(--ink-2);line-height:1.8">
+<li><b>線上申請</b>：學生以手機填表、拍照上傳文件，補件期限前可查進度、補件</li>
+<li><b>文件初步檢查</b>：自動比對文件種類、姓名、日期與申請資料，有疑問才交委員核對</li>
+<li><b>資格自動計算</b>：依協會規則判定資格、優先順序、正取與備取</li>
+<li><b>資料集中管理</b>：權限分級控管，所有修改留存紀錄</li>
+</ul>
+</div>
+<p style="margin-top:28px"><a class="btn" href="apply.html" id="gateApply" style="width:100%">學生獎學金申請入口</a></p>
+</div>
 </section>
-
 <!-- 總覽 -->
 <section id="t-home">
- <div id="keyWarn" class="prov late hidden noprint" style="background:var(--err-bg);color:var(--err);border-color:var(--err-bd)"><b>文件初步檢查目前無法使用</b>：判讀金鑰沒有設定、已過期或已停用，學生上傳的文件不會自動檢查，全部要人工核對。請聯絡系統管理員更新金鑰。</div>
- <div id="hello" class="cloudonly noprint"></div>
- <div id="provHome"></div>
- <div class="stats" id="stats"></div>
- <div class="card hidden" id="reasonStat" style="margin-top:20px"></div>
- <div class="card localonly" style="margin-top:20px">
-  <h2>使用流程</h2>
-  <div class="steps">
-   <div class="step"><b>下載範本</b>學校承辦人依欄位填入申請資料（或直接匯入現有 Excel）</div>
-   <div class="step"><b>匯入資料、上傳文件</b>系統自動檢查資格；掃描檔依檔名自動歸檔並打勾，缺件一目了然</div>
-   <div class="step"><b>自動排名</b>依 7 項優先順序排序，並依名額與科系比例分出正取／備取</div>
-   <div class="step"><b>評審複核</b>評審分組看自傳、推薦函，可「排除」或「追加」，結果即時更新</div>
-  </div>
-  <div class="row noprint" style="margin-top:18px">
-   <button class="btn pri" onclick="tab('data')">開始匯入資料</button>
-   <button class="btn" onclick="downloadTemplate()">下載 Excel 範本</button>
-   <button class="btn localonly" onclick="loadDemo()">載入示範資料（83 位）</button>
-  </div>
- </div>
- <div class="card">
-  <h2>目前套用的審查規則</h2>
-  <div class="grid2">
-   <div><h3>一、資格條件（不符合即排除）</h3><ol class="rule" id="ruleList"></ol></div>
-   <div><h3>二、名額超出時的優先順序</h3>
-    <ol class="rule">
-     <li>上學期已獲本助學金，且具低收／中低收／特殊境遇身分</li>
-     <li>具政府低收入、中低收入資格（含特殊境遇家庭）</li>
-     <li>本人或二等親內領有身心障礙手冊或重大傷病卡</li>
-     <li>無房產者</li>
-     <li>家戶年所得較低者</li>
-     <li>年級較高者</li>
-     <li>學業成績較高者</li>
-    </ol>
-    <p class="note">依序比較：前一項相同才比下一項。</p>
-   </div>
-  </div>
- </div>
+<div class="prov late hidden noprint" id="keyWarn" style="background:var(--err-bg);color:var(--err);border-color:var(--err-bd)"><b>文件初步檢查目前無法使用</b>：判讀金鑰沒有設定、已過期或已停用，學生上傳的文件不會自動檢查，全部要人工核對。請聯絡系統管理員更新金鑰。</div>
+<div class="cloudonly noprint" id="hello"></div>
+<div id="provHome"></div>
+<div class="stats" id="stats"></div>
+<div class="card hidden" id="reasonStat" style="margin-top:20px"></div>
+<div class="card localonly" style="margin-top:20px">
+<h2>使用流程</h2>
+<div class="steps">
+<div class="step"><b>下載範本</b>學校承辦人依欄位填入申請資料（或直接匯入現有 Excel）</div>
+<div class="step"><b>匯入資料、上傳文件</b>系統自動檢查資格；掃描檔依檔名自動歸檔並打勾，缺件一目了然</div>
+<div class="step"><b>自動排名</b>依 7 項優先順序排序，並依名額與科系比例分出正取／備取</div>
+<div class="step"><b>評審複核</b>評審分組看自傳、推薦函，可「排除」或「追加」，結果即時更新</div>
+</div>
+<div class="row noprint" style="margin-top:18px">
+<button class="btn pri" onclick="tab('data')">開始匯入資料</button>
+<button class="btn" onclick="downloadTemplate()">下載 Excel 範本</button>
+<button class="btn localonly" onclick="loadDemo()">載入示範資料（83 位）</button>
+</div>
+</div>
+<div class="card">
+<h2>目前套用的審查規則</h2>
+<div class="grid2">
+<div><h3>一、資格條件（不符合即排除）</h3><ol class="rule" id="ruleList"></ol></div>
+<div><h3>二、名額超出時的優先順序</h3>
+<ol class="rule">
+<li>上學期已獲本助學金，且具低收／中低收／特殊境遇身分</li>
+<li>具政府低收入、中低收入資格（含特殊境遇家庭）</li>
+<li>本人或二等親內領有身心障礙手冊或重大傷病卡</li>
+<li>無房產者</li>
+<li>家戶年所得較低者</li>
+<li>年級較高者</li>
+<li>學業成績較高者</li>
+</ol>
+<p class="note">依序比較：前一項相同才比下一項。</p>
+</div>
+</div>
+</div>
 </section>
-
 <!-- 申請資料 -->
-<section id="t-data" class="hidden">
- <div class="card noprint localonly">
-  <h2>匯入申請資料</h2>
-  <div class="drop" id="drop">把 Excel（.xlsx）或 CSV 檔拖到這裡，或<b style="color:var(--pri)">點此選擇檔案</b>
-   <input type="file" id="file" accept=".xlsx,.xls,.csv" class="hidden"></div>
-  <div class="row" style="margin-top:14px">
-   <button class="btn" onclick="downloadTemplate()">下載 Excel 範本</button>
-   <button class="btn" onclick="openEdit()">＋ 手動新增一位</button>
-   <button class="btn" onclick="loadDemo()">載入示範資料</button>
-   <button class="btn danger" onclick="clearAll()">清空全部資料</button>
-  </div>
-  <p class="note">資料只存在這台電腦的瀏覽器裡，不會上傳到任何伺服器。換電腦使用時，請重新匯入 Excel。</p>
- </div>
- <div class="card">
-  <div class="row" style="justify-content:space-between"><h2 style="margin:0">申請人清單（<span id="cnt">0</span> 位）</h2>
-   <input id="q" placeholder="搜尋姓名、編號、系所" style="font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;min-width:260px"></div>
-  <div class="tablewrap" style="margin-top:14px;max-height:70vh"><table id="dataTable"></table></div>
- </div>
+<section class="hidden" id="t-data">
+<div class="card noprint localonly">
+<h2>匯入申請資料</h2>
+<div class="drop" id="drop">把 Excel（.xlsx）或 CSV 檔拖到這裡，或<b style="color:var(--pri)">點此選擇檔案</b>
+<input accept=".xlsx,.xls,.csv" class="hidden" id="file" type="file"/></div>
+<div class="row" style="margin-top:14px">
+<button class="btn" onclick="downloadTemplate()">下載 Excel 範本</button>
+<button class="btn" onclick="openEdit()">＋ 手動新增一位</button>
+<button class="btn" onclick="loadDemo()">載入示範資料</button>
+<button class="btn danger" onclick="clearAll()">清空全部資料</button>
+</div>
+<p class="note">資料只存在這台電腦的瀏覽器裡，不會上傳到任何伺服器。換電腦使用時，請重新匯入 Excel。</p>
+</div>
+<div class="card">
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">申請人清單（<span id="cnt">0</span> 位）</h2>
+<input id="q" placeholder="搜尋姓名、編號、系所" style="font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;min-width:260px"/></div>
+<div class="tablewrap" style="margin-top:14px;max-height:70vh"><table id="dataTable"></table></div>
+</div>
 </section>
-
 <!-- 文件檢核 -->
-<section id="t-docs" class="hidden">
- <div class="card noprint">
-  <div class="chead"><h2>文件核對</h2></div>
-  <div class="legend" style="margin-bottom:14px"><span><span class="dk ok">✓</span> 已繳</span><span><span class="dk pend">?</span> 待核對</span><span><span class="dk no">✕</span> 缺件或退回</span><span><span class="dk na">—</span> 免附</span><span>數字＝上傳的檔案數，點格子可以查看</span></div>
-  <div class="row"><select id="dShow" class="btn"><option value="all">顯示全部申請人</option><option value="pend">只看有文件待核對的人</option><option value="miss">只看缺件或被退回的人</option><option value="auto" class="cloudonly">只看有「系統通過」文件的人</option></select>
-   <button class="btn pri" id="startReviewBtn" onclick="startReview()">開始核對（<span id="pendN">0</span> 份待核對）</button>
-   <button class="btn adminonly cloudonly" onclick="startSpot()">抽查系統通過的文件</button><button class="btn localonly" onclick="allDocs()">把目前顯示的人全部設為已繳</button></div>
- </div>
- <details class="card noprint adminonly" id="upCard">
-  <summary style="cursor:pointer;font-size:20px;font-weight:700;color:var(--brand-900)">補上傳文件（紙本掃描檔）</summary>
-  <div style="margin-top:14px">
-  <div class="drop" id="fdrop">把掃描檔（PDF、JPG、PNG）拖到這裡，或<b style="color:var(--pri)">點此選擇檔案</b>，可一次選很多個
-   <input type="file" id="ffile" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.webp" class="hidden"></div>
-  <p class="note" style="margin-top:10px">檔名包含「編號＋文件名稱」就會自動歸檔並打勾，例如：<b>U001_成績單.pdf</b>、<b>G003 戶籍謄本.jpg</b>、<b>U012-推薦函.pdf</b>。也可以在下表點某一格，單獨上傳給某個人。</p>
-  <p class="note cloudonly"><b>系統先看過：</b>判讀沒問題的文件會自動標為「✓ 系統通過」（可以用上方選單抽查），有疑問的才標「?」等人工核對。</p>
-  <p class="note localonly"><b>上傳不等於通過：</b>上傳後只會標成「? 待核對」，要按「逐一核對」看過內容、按「符合」才算繳交。系統另外會自動抓：檔案格式不對、檔案太小（可能空白）、同一個檔案重複用在不同文件或不同人身上。</p>
-  <p class="note localonly">檔案只存在這台電腦的瀏覽器裡，不會上傳到網路；換電腦或清除瀏覽器資料後會消失，原始檔請另外保存。</p>
-  <div id="fmsg"></div></div>
- </details>
- <div class="card"><div class="tablewrap" style="max-height:72vh"><table id="docTable"></table></div></div>
+<section class="hidden" id="t-docs">
+<div class="card noprint">
+<div class="chead"><h2>文件核對</h2></div>
+<div class="legend" style="margin-bottom:14px"><span><span class="dk ok">✓</span> 已繳</span><span><span class="dk pend">?</span> 待核對</span><span><span class="dk no">✕</span> 缺件或退回</span><span><span class="dk na">—</span> 免附</span><span>數字＝上傳的檔案數，點格子可以查看</span></div>
+<div class="row"><select class="btn" id="dShow"><option value="all">顯示全部申請人</option><option value="pend">只看有文件待核對的人</option><option value="miss">只看缺件或被退回的人</option><option class="cloudonly" value="auto">只看有「系統通過」文件的人</option></select>
+<button class="btn pri" id="startReviewBtn" onclick="startReview()">開始核對（<span id="pendN">0</span> 份待核對）</button>
+<button class="btn adminonly cloudonly" onclick="startSpot()">抽查系統通過的文件</button><button class="btn localonly" onclick="allDocs()">把目前顯示的人全部設為已繳</button></div>
+</div>
+<details class="card noprint adminonly" id="upCard">
+<summary style="cursor:pointer;font-size:20px;font-weight:700;color:var(--brand-900)">補上傳文件（紙本掃描檔）</summary>
+<div style="margin-top:14px">
+<div class="drop" id="fdrop">把掃描檔（PDF、JPG、PNG）拖到這裡，或<b style="color:var(--pri)">點此選擇檔案</b>，可一次選很多個
+   <input accept=".pdf,.jpg,.jpeg,.png,.heic,.webp" class="hidden" id="ffile" multiple="" type="file"/></div>
+<p class="note" style="margin-top:10px">檔名包含「編號＋文件名稱」就會自動歸檔並打勾，例如：<b>U001_成績單.pdf</b>、<b>G003 戶籍謄本.jpg</b>、<b>U012-推薦函.pdf</b>。也可以在下表點某一格，單獨上傳給某個人。</p>
+<p class="note cloudonly"><b>系統先看過：</b>判讀沒問題的文件會自動標為「✓ 系統通過」（可以用上方選單抽查），有疑問的才標「?」等人工核對。</p>
+<p class="note localonly"><b>上傳不等於通過：</b>上傳後只會標成「? 待核對」，要按「逐一核對」看過內容、按「符合」才算繳交。系統另外會自動抓：檔案格式不對、檔案太小（可能空白）、同一個檔案重複用在不同文件或不同人身上。</p>
+<p class="note localonly">檔案只存在這台電腦的瀏覽器裡，不會上傳到網路；換電腦或清除瀏覽器資料後會消失，原始檔請另外保存。</p>
+<div id="fmsg"></div></div>
+</details>
+<div class="card"><div class="tablewrap" style="max-height:72vh"><table id="docTable"></table></div></div>
 </section>
-
 <!-- 結果 -->
-<section id="t-result" class="hidden">
- <div class="card noprint">
-  <div class="row">
-   <span>顯示：</span>
-   <select id="fLevel" class="btn"><option value="all">全部學制</option><option value="U">大學部</option><option value="G">碩博士班</option></select>
-   <select id="fStatus" class="btn"><option value="all">全部結果</option><option value="ok">正取（含追加）</option><option value="wait">備取</option><option value="hold">待補件</option><option value="late">逾期未補件</option><option value="no">不符合</option></select>
-   <input id="fq" placeholder="搜尋姓名、編號" class="btn" style="cursor:text;min-width:200px">
-  </div>
-  <div class="note" style="margin-top:12px">點不符合原因標籤，只看該原因的申請人（再點一次取消）：</div>
-  <div class="tagbar" id="tagBar"></div>
- </div>
- <div id="resultBox"></div>
+<section class="hidden" id="t-result">
+<div class="card noprint">
+<div class="row">
+<span>顯示：</span>
+<select class="btn" id="fLevel"><option value="all">全部學制</option><option value="U">大學部</option><option value="G">碩博士班</option></select>
+<select class="btn" id="fStatus"><option value="all">全部結果</option><option value="ok">正取（含追加）</option><option value="wait">備取</option><option value="hold">待補件</option><option value="late">逾期未補件</option><option value="no">不符合</option></select>
+<input class="btn" id="fq" placeholder="搜尋姓名、編號" style="cursor:text;min-width:200px"/>
+</div>
+<div class="note" style="margin-top:12px">點不符合原因標籤，只看該原因的申請人（再點一次取消）：</div>
+<div class="tagbar" id="tagBar"></div>
+</div>
+<div id="resultBox"></div>
 </section>
-
 <!-- 分組 -->
-<section id="t-groups" class="hidden">
- <div class="card noprint">
-  <h2>評審分組</h2>
-  <p>所有申請案依學制、排名平均分配到各組，每組件數與難易度接近，評審可直接拿名單審閱自傳與推薦函。組數可在「規則設定」修改。</p>
- </div>
- <div id="groupBox"></div>
+<section class="hidden" id="t-groups">
+<div class="card noprint">
+<h2>評審分組</h2>
+<p>所有申請案依學制、排名平均分配到各組，每組件數與難易度接近，評審可直接拿名單審閱自傳與推薦函。組數可在「規則設定」修改。</p>
+</div>
+<div id="groupBox"></div>
 </section>
-
 <!-- 設定 -->
-<section id="t-settings" class="hidden">
- <div class="card cloudonly">
-  <h2>本年度時程與學生申請頁</h2>
-  <div class="grid2" id="setForm1"></div>
-  <div style="margin-top:18px;padding:14px 16px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md)">
-   <div style="font-weight:600">學生申請網址</div>
-   <div class="row" style="margin-top:6px"><b id="applyUrl" style="word-break:break-all;font-weight:600;color:var(--brand-700)"></b><button class="btn sm" onclick="copyApply()">複製網址</button></div>
-   <div class="note">貼給學校承辦人或公告在學校網站，學生就能用手機線上申請。</div>
-  </div>
- </div>
- <div class="card">
-  <h2>名額與資格門檻</h2>
-  <div class="grid2" id="setForm"></div>
- </div>
- <div class="card">
-  <h2>補助科系</h2>
-  <p class="note" style="margin-top:-6px">系所名稱裡有這些字就歸到該類，用逗號分開。</p>
-  <div class="grid2" id="setForm3"></div>
- </div>
- <div class="savebar"><span class="dirty hidden" id="setDirty">有尚未儲存的變更</span><button class="btn" onclick="resetSettings()">恢復預設值</button><button class="btn pri" onclick="saveSettings()">儲存並重新計算</button></div>
- <div class="card cloudonly">
-  <h2>審查人員名單</h2>
-  <p class="note">只有名單上的人登入後看得到資料。「管理者」可以改規則、刪除、匯出；「審查委員」只核對文件與填評審意見。<br>新增後，請通知系統管理員開通這個 Email 的登入帳號。</p>
-  <div class="tablewrap"><table id="rvTable"></table></div>
-  <div class="row" style="margin-top:12px"><input id="rvEmail" placeholder="Email" class="btn" style="cursor:text;min-width:240px"><input id="rvName" placeholder="姓名" class="btn" style="cursor:text;width:140px"><select id="rvRole" class="btn"><option value="reviewer">審查委員</option><option value="admin">管理者</option></select><button class="btn pri" onclick="rvAdd()">＋ 新增</button></div>
- </div>
- <div class="card cloudonly">
-  <div class="row" style="justify-content:space-between"><h2 style="margin:0">異動紀錄</h2><button class="btn sm" onclick="loadAudit()">載入最近 200 筆</button></div>
-  <p class="note">誰在什麼時間改了什麼（原值 → 新值），包含刪除與規則變更。</p>
-  <div class="tablewrap" style="max-height:60vh"><table id="auditTable" class="audit"></table></div>
- </div>
+<section class="hidden" id="t-settings">
+<div class="card cloudonly">
+<h2>本年度時程與學生申請頁</h2>
+<div class="grid2" id="setForm1"></div>
+<div style="margin-top:18px;padding:14px 16px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md)">
+<div style="font-weight:600">學生申請網址</div>
+<div class="row" style="margin-top:6px"><b id="applyUrl" style="word-break:break-all;font-weight:600;color:var(--brand-700)"></b><button class="btn sm" onclick="copyApply()">複製網址</button></div>
+<div class="note">貼給學校承辦人或公告在學校網站，學生就能用手機線上申請。</div>
+</div>
+</div>
+<div class="card">
+<h2>名額與資格門檻</h2>
+<div class="grid2" id="setForm"></div>
+</div>
+<div class="card">
+<h2>補助科系</h2>
+<p class="note" style="margin-top:-6px">系所名稱裡有這些字就歸到該類，用逗號分開。</p>
+<div class="grid2" id="setForm3"></div>
+</div>
+<div class="savebar"><span class="dirty hidden" id="setDirty">有尚未儲存的變更</span><button class="btn" onclick="resetSettings()">恢復預設值</button><button class="btn pri" onclick="saveSettings()">儲存並重新計算</button></div>
+<div class="card cloudonly">
+<h2>審查人員名單</h2>
+<p class="note">只有名單上的人登入後看得到資料。「管理者」可以改規則、刪除、匯出；「審查委員」只核對文件與填評審意見。<br/>新增後，請通知系統管理員開通這個 Email 的登入帳號。</p>
+<div class="tablewrap"><table id="rvTable"></table></div>
+<div class="row" style="margin-top:12px"><input class="btn" id="rvEmail" placeholder="Email" style="cursor:text;min-width:240px"/><input class="btn" id="rvName" placeholder="姓名" style="cursor:text;width:140px"/><select class="btn" id="rvRole"><option value="reviewer">審查委員</option><option value="admin">管理者</option></select><button class="btn pri" onclick="rvAdd()">＋ 新增</button></div>
+</div>
+<div class="card cloudonly">
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">異動紀錄</h2><button class="btn sm" onclick="loadAudit()">載入最近 200 筆</button></div>
+<p class="note">誰在什麼時間改了什麼（原值 → 新值），包含刪除與規則變更。</p>
+<div class="tablewrap" style="max-height:60vh"><table class="audit" id="auditTable"></table></div>
+</div>
 </section>
 </main>
-
 <dialog id="fdlg">
- <div class="dlg-h"><span id="fdlgTitle">文件電子檔</span><button class="xbtn" aria-label="關閉" onclick="fdlg.close()">✕</button></div>
- <div class="dlg-b"><div class="flist" id="fdlgList"></div>
-  <label class="btn pri adminonly" id="fdlgUp" style="margin-top:16px">＋ 上傳檔案<input type="file" id="fdlgIn" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.webp" class="hidden"></label></div>
+<div class="dlg-h"><span id="fdlgTitle">文件電子檔</span><button aria-label="關閉" class="xbtn" onclick="fdlg.close()">✕</button></div>
+<div class="dlg-b"><div class="flist" id="fdlgList"></div>
+<label class="btn pri adminonly" id="fdlgUp" style="margin-top:16px">＋ 上傳檔案<input accept=".pdf,.jpg,.jpeg,.png,.heic,.webp" class="hidden" id="fdlgIn" multiple="" type="file"/></label></div>
 </dialog>
 <dialog id="rdlg">
- <div class="dlg-h"><span id="rTitle">核對文件</span><button class="btn text" onclick="finishReview(true)">稍後繼續</button></div>
- <div id="rStrip" class="rstrip"></div>
- <div class="dlg-b rbody"><div id="rInfo"></div><div><div class="vtool" id="vTool"><button class="btn sm" onclick="vz(-1)">－ 縮小</button><button class="btn sm" onclick="vz(1)">＋ 放大</button><button class="btn sm" onclick="vz(0)">↔ 符合寬度</button><button class="btn sm" onclick="vr()">⟳ 旋轉</button><a class="btn sm" id="vOpen" target="_blank">↗ 新分頁開啟原檔</a></div><div id="rView" class="vbox" tabindex="0" aria-label="文件預覽"></div></div></div>
- <div class="dlg-f"><button class="btn danger" id="rBad" onclick="revAct('bad')">✕ 不符，退回…</button><span style="flex:1;min-width:30px"></span><button class="btn" id="rPrev" onclick="revPrev()">◀ 上一份</button><button class="btn" id="rSkip" onclick="revSkip()">略過，之後再看</button><button class="btn pri" id="rOk" onclick="revAct('ok')">✓ 符合，下一份</button></div>
+<div class="dlg-h"><span id="rTitle">核對文件</span><button class="btn text" onclick="finishReview(true)">稍後繼續</button></div>
+<div class="rstrip" id="rStrip"></div>
+<div class="dlg-b rbody"><div id="rInfo"></div><div><div class="vtool" id="vTool"><button class="btn sm" onclick="vz(-1)">－ 縮小</button><button class="btn sm" onclick="vz(1)">＋ 放大</button><button class="btn sm" onclick="vz(0)">↔ 符合寬度</button><button class="btn sm" onclick="vr()">⟳ 旋轉</button><a class="btn sm" id="vOpen" target="_blank">↗ 新分頁開啟原檔</a></div><div aria-label="文件預覽" class="vbox" id="rView" tabindex="0"></div></div></div>
+<div class="dlg-f"><button class="btn danger" id="rBad" onclick="revAct('bad')">✕ 不符，退回…</button><span style="flex:1;min-width:30px"></span><button class="btn" id="rPrev" onclick="revPrev()">◀ 上一份</button><button class="btn" id="rSkip" onclick="revSkip()">略過，之後再看</button><button class="btn pri" id="rOk" onclick="revAct('ok')">✓ 符合，下一份</button></div>
 </dialog>
-<div id="tour" class="hidden" role="dialog" aria-modal="true" aria-labelledby="tourTitle"><div id="tourHole"></div><div id="tourCard"><div id="tourTitle"></div><div id="tourBody"></div><div class="tf"><span id="tourStep"></span><button class="btn" id="tourSkip" onclick="endTour()">略過導覽</button><button class="btn" id="tourPrev" onclick="tourPrev()">← 上一步</button><button class="btn pri" id="tourNext" onclick="tourNext()">下一步 →</button></div></div></div>
+<div aria-labelledby="tourTitle" aria-modal="true" class="hidden" id="tour" role="dialog"><div id="tourHole"></div><div id="tourCard"><div id="tourTitle"></div><div id="tourBody"></div><div class="tf"><span id="tourStep"></span><button class="btn" id="tourSkip" onclick="endTour()">略過導覽</button><button class="btn" id="tourPrev" onclick="tourPrev()">← 上一步</button><button class="btn pri" id="tourNext" onclick="tourNext()">下一步 →</button></div></div></div>
 <dialog id="bdlg" style="width:min(620px,95vw)">
- <div class="dlg-h"><span>退回原因</span><button class="xbtn" aria-label="關閉" onclick="bdlg.close()">✕</button></div>
- <div class="dlg-b"><p style="margin:0 0 10px">點選原因（可以選多個），會記錄下來，通知學生補件時使用：</p><div id="bChips" class="tagbar"></div>
-  <label class="f" style="margin-top:14px">補充說明（可不填）<textarea id="bNote" placeholder="例如：請重新拍攝第 2 頁"></textarea></label></div>
- <div class="dlg-f"><button class="btn" onclick="bdlg.close()">取消</button><button class="btn dangerfill" id="bOk">確定退回</button></div>
+<div class="dlg-h"><span>退回原因</span><button aria-label="關閉" class="xbtn" onclick="bdlg.close()">✕</button></div>
+<div class="dlg-b"><p style="margin:0 0 10px">點選原因（可以選多個），會記錄下來，通知學生補件時使用：</p><div class="tagbar" id="bChips"></div>
+<label class="f" style="margin-top:14px">補充說明（可不填）<textarea id="bNote" placeholder="例如：請重新拍攝第 2 頁"></textarea></label></div>
+<div class="dlg-f"><button class="btn" onclick="bdlg.close()">取消</button><button class="btn dangerfill" id="bOk">確定退回</button></div>
 </dialog>
 <dialog id="wdlg" style="width:min(520px,94vw)">
- <div style="padding:30px 28px 24px;text-align:center">
-  <div id="wMascot"></div>
-  <h2 style="margin:10px 0 6px;font-size:24px;color:var(--brand-900)">歡迎使用助學金初審系統</h2>
-  <p style="margin:0 0 22px;font-size:18px;color:var(--ink-2)">第一次使用，建議先看 1 分鐘介紹：<br>系統用途與審查操作流程。</p>
-  <div class="row" style="justify-content:center;gap:12px"><button class="btn pri lg" onclick="wdlg.close();startDemo()">看 1 分鐘介紹</button><button class="btn lg" onclick="wdlg.close()">直接登入</button></div>
- </div>
+<div style="padding:30px 28px 24px;text-align:center">
+<div id="wMascot"></div>
+<h2 style="margin:10px 0 6px;font-size:24px;color:var(--brand-900)">歡迎使用助學金初審系統</h2>
+<p style="margin:0 0 22px;font-size:18px;color:var(--ink-2)">第一次使用，建議先看 1 分鐘介紹：<br/>系統用途與審查操作流程。</p>
+<div class="row" style="justify-content:center;gap:12px"><button class="btn pri lg" onclick="wdlg.close();startDemo()">看 1 分鐘介紹</button><button class="btn lg" onclick="wdlg.close()">直接登入</button></div>
+</div>
 </dialog>
 <dialog id="ldlg">
- <form onsubmit="doLogin(event)">
- <div class="dlg-h"><span>審查人員登入</span><button type="button" class="xbtn" aria-label="關閉" onclick="ldlg.close()">✕</button></div>
- <div class="dlg-b"><label class="f">Email<input id="lgEmail" type="email" autocomplete="username" required></label><label class="f" style="margin-top:14px">密碼<input id="lgPw" type="password" autocomplete="current-password" required></label><div id="lgErr" class="reason" style="margin-top:12px;font-size:17px"></div><p class="note">帳號由管理者建立。登入後看到的是學生線上申請的資料。</p><p class="note">還沒有帳號、想先看看？<button type="button" class="btn text" onclick="startDemo()">看示範</button></p></div>
- <div class="dlg-f"><button class="btn pri" type="submit">登入</button></div>
- </form>
+<form onsubmit="doLogin(event)">
+<div class="dlg-h"><span>審查人員登入</span><button aria-label="關閉" class="xbtn" onclick="ldlg.close()" type="button">✕</button></div>
+<div class="dlg-b"><label class="f">Email<input autocomplete="username" id="lgEmail" required="" type="email"/></label><label class="f" style="margin-top:14px">密碼<input autocomplete="current-password" id="lgPw" required="" type="password"/></label><div class="reason" id="lgErr" style="margin-top:12px;font-size:17px"></div><p class="note">帳號由管理者建立。登入後看到的是學生線上申請的資料。</p><p class="note">還沒有帳號、想先看看？<button class="btn text" onclick="startDemo()" type="button">看示範</button></p></div>
+<div class="dlg-f"><button class="btn pri" type="submit">登入</button></div>
+</form>
 </dialog>
 <dialog id="dlg">
- <div class="dlg-h"><span id="dlgTitle">申請人資料</span><button class="xbtn" aria-label="關閉" onclick="dlg.close()">✕</button></div>
- <div class="dlg-b"><div class="grid2" id="editForm"></div></div>
- <div class="dlg-f"><button class="btn danger adminonly" id="delBtn">刪除</button><span style="flex:1"></span><button class="btn" onclick="dlg.close()">取消</button><button class="btn pri" onclick="saveEdit()">儲存</button></div>
+<div class="dlg-h"><span id="dlgTitle">申請人資料</span><button aria-label="關閉" class="xbtn" onclick="dlg.close()">✕</button></div>
+<div class="dlg-b"><div class="grid2" id="editForm"></div></div>
+<div class="dlg-f"><button class="btn danger adminonly" id="delBtn">刪除</button><span style="flex:1"></span><button class="btn" onclick="dlg.close()">取消</button><button class="btn pri" onclick="saveEdit()">儲存</button></div>
 </dialog>
-
 <script src="admin.js?v=5"></script>
 </body>
 </html>
